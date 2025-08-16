@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>This is the INDEX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+{%set width='20'%}
+{%set height='20'%}
+{%set facilities=[]%}
+<div class="container">
+    <header class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
+        <div class="col-md-3 mb-2 mb-md-0"><a href="/" class="d-inline-flex link-body-emphasis text-decoration-none">
+            <svg class="bi" width="40" height="32" role="img" aria-label="Bootstrap">
+                <use xlink:href="#bootstrap"></use>
+            </svg>
+        </a></div>
+        <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+            <li><a href="#" class="nav-link px-2 link-secondary"><b>Coffee and Wifi</b></a></li>
+        </ul>
+        <div class="col-md-3 text-end">
+            <button type="button" class="btn btn-outline-primary me-2">Home</button>
+        </div>
+    </header>
+</div>
+<div class="container vh-100">
+    <div class="row">
+        <div class="col-md-4 bg-light p-0 vh-100 overflow-auto list-group" id="list-tab" role="tablist">
+            {%for row in rows%}
+            <div class="card mb-3 d-flex flex-column" style="max-width: 540px;">
+                <a class="list-group-item list-group-item-action {%if row.id==1%}active{%endif%}"
+                   id="list-{{row.id}}-list"
+                   data-bs-toggle="list" href="#list-{{row.id}}" role="tab" aria-controls="list-{{row.id}}">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src={{row.img_url}} class="img-fluid rounded-start"
+                                 alt="Photo for {{row.name }} not found">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h6 class="card-title">{{row.name}}</h6>
+                                <p class="card-text"><small class="text-body-secondary">{{row.location}}</small><br>
+                                    <svg xmlns="http://www.w3.org/2000/svg" data-name="Capa 2" viewBox="0 0 160 200"
+                                         fill="currentColor" class="bi bi-telephone-fill"
+                                         x="0px"
+                                         y="0px"
+                                         width={{width}} height={{height}}>
+                                        <path d="M122.48,154.6l-10-74.93A2.51,2.51,0,0,0,110,77.5H73.59c-3.11-.22-10.25-3.09-21.24-33.35C46,26.72,39.75,14.5,33.73,7.84c-4.88-5.39-8.16-5.43-9-5.32a2.5,2.5,0,0,0-2.1,3.12L39.42,68.77a18.5,18.5,0,0,0,8.1,10.92l-10,74.91A2.5,2.5,0,0,0,40,157.43h5a2.49,2.49,0,0,0,2.43-1.94l12.48-54.08A11.45,11.45,0,0,1,71.14,92.5H88.86a11.45,11.45,0,0,1,11.21,8.91l12.48,54.08a2.49,2.49,0,0,0,2.43,1.94h5a2.5,2.5,0,0,0,2.48-2.83ZM44.25,67.48,28.94,10.07c3.88,3.77,10.45,13,18.71,35.78C54,63.31,59.35,72.63,64,77.5h-6.7A13.51,13.51,0,0,1,44.25,67.48Zm72.72,85-12-52.14A16.43,16.43,0,0,0,88.86,87.5H71.14a16.43,16.43,0,0,0-16.08,12.79L43,152.43h-.17L52.19,82.5h55.62l9.33,69.93Z"/>
+                                    </svg>
+                                    -
+                                    {% if row.coffee_price[1:] | float<2.40%}
+                                    $
+                                    {%elif row.coffee_price[1:] | float<2.80%}
+                                    $$
+                                    {%else%}
+                                    $$$
+                                    {%endif%}
+                                </p>
+                            </div>
+                            <div class="card-footer mt-auto card-footer bg-transparent border-top-0">
+                                {%if row.has_wifi%}
+                                <svg xmlns="http://www.w3.org/2000/svg" width={{width}} height={{height}}
+                                     fill="currentColor"
+                                     class="bi bi-wifi"
+                                     viewBox="0 0 16 16">
+                                    <path d="M15.384 6.115a.485.485 0 0 0-.047-.736A12.44 12.44 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.52.52 0 0 0 .668.05A11.45 11.45 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049"/>
+                                    <path d="M13.229 8.271a.482.482 0 0 0-.063-.745A9.46 9.46 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065m-2.183 2.183c.226-.226.185-.605-.1-.75A6.5 6.5 0 0 0 8 9c-1.06 0-2.062.254-2.946.704-.285.145-.326.524-.1.75l.015.015c.16.16.407.19.611.09A5.5 5.5 0 0 1 8 10c.868 0 1.69.201 2.42.56.203.1.45.07.61-.091zM9.06 12.44c.196-.196.198-.52-.04-.66A2 2 0 0 0 8 11.5a2 2 0 0 0-1.02.28c-.238.14-.236.464-.04.66l.706.706a.5.5 0 0 0 .707 0l.707-.707z"/>
+                                </svg>
+                                {%set facilities=facilities+["wifi"]%}
+                                {%endif%}
+                                {%if row.has_sockets%}
+                                <svg xmlns="http://www.w3.org/2000/svg" width={{width}} height={{height}}
+                                     fill="currentColor"
+                                     class="bi bi-plug-fill" viewBox="0 0 16 16">
+                                    <path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.08 2.08 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.974.718A1.92 1.92 0 0 0 3 16H2c0-.616.232-1.367.797-1.968C3.374 13.42 4.261 13 5.5 13c.581 0 .962-.088 1.218-.219.241-.123.4-.3.514-.55.121-.266.193-.621.23-1.09.027-.34.035-.718.037-1.141A3.5 3.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0"/>
+                                </svg>
+                                {%set facilities=facilities+["sockets"]%}
+                                {%endif%}
+                                {%if row.can_take_calls%}
+                                <svg xmlns="http://www.w3.org/2000/svg" width={{width}} height={{height}}
+                                     fill="currentColor"
+                                     class="bi bi-telephone-fill" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd"
+                                          d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+                                </svg>
+                                {%set facilities=facilities+["calls"]%}
+                                {%endif%}
+                                {%if row.has_toilet%}
+                                <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
+                                     width={{width}}
+                                     height={{height}}
+                                     fill="currentColor" viewBox="0 0 688 615" class="bi bi-telephone-fill">
+                                    <title>4</title>
+                                    <path d="M1013.06,1097.41c-6.38,6.26-14.34,6.18-22.57,6.18q-266.78-.15-533.56-.1c-71.79,0-131.21-57.11-131.71-129-.89-125.86-.44-251.73,0-377.59.07-23,13-40.19,30.71-53.75,36.57-28.09,79.65-40.27,124-47.37C557.67,483.35,635,486,710.7,510c25.37,8,49.34,18.93,69.85,36.33C798.62,561.65,808.37,580.85,808,605c-.31,21.39.49,42.82-.3,64.2-.39,10.38,3.34,12.58,13,12.52,57.07-.41,114.15-.07,171.22-.35,8,0,14.89,1.37,21.11,6.24v12.24c-14.89,14.41-29.58,29-44.75,43.14-5.69,5.29-2.87,8.28,1.18,12.19,14.61,14.09,29.06,28.35,43.57,42.54v9.18c-11,11.12-21.3,23.08-33.22,33.12-10.24,8.63-8.57,13.85.5,21.91,11.67,10.36,21.88,22.36,32.72,33.66v9.18c-12.64,12.23-25.11,24.65-38,36.6-5,4.63-4.62,7.73.11,12.18,12.83,12.08,25.3,24.55,37.91,36.86v9.17c-12.35,12.65-24.43,25.58-37.17,37.82-5.26,5.06-5.28,8,0,13.05,12.75,12.25,24.83,25.18,37.18,37.83Zm-45.33-18.1,2.12-3.83q-11.21-10.23-22.4-20.47c-7.94-7.27-8.19-14.55-.32-22.19,9.14-8.88,17.59-18.52,27.2-26.84,8.33-7.21,9.92-12.4.42-20.19-9.81-8-18.15-17.86-27.28-26.74-8.25-8-8-15.72.08-23.68,9.1-8.91,17.6-18.49,27.18-26.86,7.75-6.77,9.17-11.65.46-19-9.34-7.83-17.16-17.44-26.19-25.68-9.54-8.72-10.15-16.6-.43-25.64s18.42-19.1,28.24-28c6.68-6,6-10-.33-15.76-11.34-10.23-22.06-21.17-32.92-31.93-12.33-12.24-12.32-16.11.28-28.73,8.48-8.49,17.24-16.7,26.6-25.74-7.44-3.77-13.05-2.35-18.4-2.35-124.38-.1-248.75.27-373.13-.21-80.46-.31-159.3-8.36-228.11-57-3,5.19-1.57,10.32-1.57,15.15-.11,100.93,1.5,201.89-.66,302.77-1.34,63,51.59,114.26,113.29,113.51,163.6-2,327.24-.68,490.86-.68ZM563.05,513.13c-34.49-1.43-72.74,3-110.41,12.36-28.71,7.12-56.43,16.83-80.46,34.75-30.7,22.89-30.8,50.4-.4,73.62a143,143,0,0,0,35.69,20.19c91.34,34.83,184.38,35.58,278.4,13.23,27.32-6.5,53.2-16.8,75.74-34.1,29.68-22.78,29.44-50.12-.65-72.54a162.14,162.14,0,0,0-35.69-20.23C674.64,519.73,621.75,512.22,563.05,513.13ZM729.13,681.48h25c30.61,0,30.62,0,29.26-30.25,0-.72-1.08-1.39-2.33-2.9C765.48,661.54,746.69,669.61,729.13,681.48Z"
+                                          transform="translate(-324.71 -488.51)"/>
+                                    <path d="M569.21,555.6c19.11-.39,40.57,2.6,60.35,13.13,11.17,5.94,20,13.89,20.28,28s-8,23.16-19.49,28.34c-43,19.36-86.72,20.54-129.1-1-26.1-13.24-25.18-39.8.28-54.71C516.93,560.43,539.32,555.64,569.21,555.6Zm-2.78,59.66c17.66-.38,35.83-1.57,52.47-10.56,9-4.86,9.63-10.4.2-14.62-34.65-15.49-69.64-15.11-104.52-.57-3.63,1.51-8.31,3.88-7.79,8.16.49,3.89,5,5.85,8.73,7.8C531.3,613.83,548.48,614.76,566.43,615.26Z"
+                                          transform="translate(-324.71 -488.51)"/>
+                                </svg>
+                                {%set facilities=facilities+["toilets"]%}
+                                {%endif%}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {%endfor%}
+        </div>
+        <div class="col-md-8 p-0 vh-100 overflow-auto tab-content" id="nav-tabContent">
+            {%for row in rows%}
+            <div class="tab-pane fade {%if row.id==1%}show active{%endif%}" id="list-{{row.id}}" role="tabpanel"
+                 aria-labelledby="list-{{row.id}}-list">
+                <div class="px-4 pt-5 my-5 text-center border-bottom">
+                    <div class="overflow-hidden" style="">
+                        <div class="container px-5"><img src={{row.img_url}}
+                                                         class="img-fluid border rounded-3 shadow-lg mb-4"
+                                                         alt="Example image" width="700" height="500" loading="lazy">
+                        </div>
+                    </div>
+                    <h5 class="display-4 fw-bold text-body-emphasis">{{row.name}}-{{row.location}}</h5>
+                    <div class="col-lg-6 mx-auto">
+                        <p class="lead mb-4">This hotel offers a comfortable sitting capacity of {{row.seats}}, making
+                            it ideal for both individuals and groups seeking a pleasant environment. Guests can enjoy
+                            modern amenities such as **{% if row.has_wifi %}Wi-Fi{% endif %}{% if row.has_wifi and
+                            (row.has_sockets or row.can_take_calls or row.has_toilet) %}, {% endif %}{% if
+                            row.has_sockets %}power sockets{% endif %}{% if row.has_sockets and (row.can_take_calls or
+                            row.has_toilet) %}, {% endif %}{% if row.can_take_calls %}the convenience of taking calls{%
+                            endif %}{% if row.can_take_calls and row.has_toilet %}, {% endif %}{% if row.has_toilet
+                            %}and access to clean toilets{% endif %}. Whether you’re working remotely, staying
+                            connected, or simply relaxing, the facilities cater to diverse needs. Additionally, guests
+                            can savor a delightful coffee experience, with an average price per cup of
+                            {{row.coffee_price}}, adding to the hotel’s welcoming atmosphere.<br><a
+                                    href={{row.map_url}}>Click here to go to google map.</a>
+                        </p>
+                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
+                            <iframe src="https://www.google.com/maps?q={{row.name}}london&output=embed"
+                                    width="400"
+                                    height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {%endfor%}
+        </div>
+    </div>
+</div>
+<div class="container bg-light">
+    <footer class="py-3 my-4">
+        <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+            <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary" style="color: #ff6600;">Home</a></li>
+        </ul>
+        <p class="text-center text-body-secondary" style="color: #ff6600;">© 2025 Coffee and Wifi, Inc</p></footer>
+</div>
+
+<!-- Bootstrap JS (Optional) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</body>
+</html>
